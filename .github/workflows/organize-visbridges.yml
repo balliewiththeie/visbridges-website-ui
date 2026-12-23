@@ -1,0 +1,28 @@
+name: Organize VISBRIDGES for Pages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/organize-visbridges.yml']
+permissions:
+  contents: write
+jobs:
+  organize:
+    if: github.repository == 'balliewiththeie/visbridges-website-ui' && github.event.before == 'e117b48214e039b2fcd0674c880a125b265dd77e'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Group the existing site in docs and verify unchanged assets
+        run: |
+          set -eu
+          test "$(git ls-files | wc -l)" -eq 65
+          mkdir docs
+          git mv .nojekyll OFL.txt *.png *.jpg *.webp *.svg *.ttf *.js site.css index.html video showcase docs/
+          sed -i -e 's|showcase/|docs/showcase/|g' -e 's|(OFL.txt)|(docs/OFL.txt)|g' -e 's|(video/LICENSE)|(docs/video/LICENSE)|g' -e 's|Serve this folder|Serve the `docs/` folder|' -e 's|http.server 8000|http.server 8000 --directory docs|' README.md
+          git add README.md
+          test "$(git ls-files docs | wc -l)" -eq 63
+          diff <(git ls-tree -r HEAD | grep -v -E '([[:space:]]README.md$|[[:space:]]\.github/)') <(git ls-tree -r "$(git write-tree):docs")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Group site under docs and update portfolio references'
+          git push origin HEAD:main
