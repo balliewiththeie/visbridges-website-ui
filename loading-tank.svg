@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 96 104" preserveAspectRatio="none">
+      <style>.report-loading-oil{transform:translateY(77px);animation:fill 3.6s ease-in-out infinite}@keyframes fill{0%,100%{transform:translateY(77px)}50%{transform:translateY(25px)}}@media(prefers-reduced-motion:reduce){.report-loading-oil{animation:none;transform:translateY(56px)}}</style><defs>
+        <clipPath id="reportTankInterior"><path d="M19 23 C19 10 77 10 77 23 V82 C77 96 19 96 19 82Z"/></clipPath>
+        <linearGradient id="reportOilFill" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#cc6b21"/><stop offset=".5" stop-color="#ed912f"/><stop offset="1" stop-color="#d97823"/></linearGradient>
+      </defs>
+      <path d="M18 23 C18 9 78 9 78 23 V82 C78 98 18 98 18 82Z" fill="#232527"/>
+      <g clip-path="url(#reportTankInterior)">
+        <g class="report-loading-oil">
+          <path d="M18 0 Q48 13 78 0 V100 H18Z" fill="url(#reportOilFill)"/>
+          <ellipse cx="48" cy="0" rx="30" ry="8" fill="#ffb557"/>
+        </g>
+      </g>
+      <path d="M18 23 V82 C18 98 78 98 78 82 V23" fill="none" stroke="#abb0b5" stroke-width="2"/>
+      <ellipse cx="48" cy="23" rx="30" ry="10" fill="#abb0b5" fill-opacity=".12" stroke="#abb0b5" stroke-width="2"/>
+      <path d="M25 38V77" stroke="#fff" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
+      <path d="M66 43 Q69 42.4 72 41 M66 55 Q69 54.4 72 53 M66 67 Q69 66.4 72 65 M66 79 Q69 78.4 72 77" stroke="#f5f3f0" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
